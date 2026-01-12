@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>宝贝的个人主页 · 作品与空间记录</title>
+  <style>
+    :root{
+      --bg: #fff7fb;
+      --bg2:#fff1f7;
+      --card:#ffffffcc;
+      --card2:#ffffffb3;
+      --text:#231f2a;
+      --muted:#6c6276;
+      --line:#f2cfe0;
+
+      --accent:#ffde59;
+      --accent2:#ffd1e6;
+      --pink:#ffb7d6;
+      --hot:#ff4fa2;
+      --sky:#b9ecff;
+
+      --shadow: 0 12px 30px rgba(36, 15, 34, .10);
+      --shadow2: 0 22px 60px rgba(36, 15, 34, .14);
+
+      --r-xl: 26px;
+      --r-lg: 18px;
+      --r-md: 14px;
+
+      --font: ui-rounded, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang SC",
+              "Noto Sans CJK SC", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+      --max: 1120px;
+      --gap: 18px;
+
+      --blur: 14px;
+      --ring: 0 0 0 3px rgba(255, 222, 89, .45);
+      --ring2: 0 0 0 3px rgba(255, 79, 162, .22);
+    }
+
+    html[data-theme="dark"]{
+      --bg: #0f0c12;
+      --bg2:#17111b;
+      --card:#1b1421cc;
+      --card2:#241a2bb3;
+      --text:#f6f2f8;
+      --muted:#c9bfd2;
+      --line:#3a2b43;
+
+      --accent:#ffd84d;
+      --accent2:#402238;
+      --pink:#ff9fcd;
+      --hot:#ff56ad;
+      --sky:#6fe0ff;
+
+      --shadow: 0 14px 40px rgba(0,0,0,.40);
+      --shadow2: 0 26px 80px rgba(0,0,0,.55);
+      --ring: 0 0 0 3px rgba(255, 216, 77, .38);
+      --ring2: 0 0 0 3px rgba(255, 86, 173, .18);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(255, 222, 89, .26), transparent 60%),
+        radial-gradient(900px 520px at 85% 20%, rgba(255, 79, 162, .18), transparent 58%),
+        radial-gradient(850px 520px at 20% 85%, rgba(185, 236, 255, .20), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    .sparkle-layer{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:.75;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.08));
+    }
+    .sparkle{
+      position:absolute;
+      width:10px; height:10px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, rgba(255,222,89,.9), rgba(255,183,214,.6));
+      border-radius: 2px;
+      animation: floaty 9s linear infinite;
+      opacity:.75;
+    }
+    .sparkle:before,.sparkle:after{
+      content:"";
+      position:absolute; inset:0;
+      border-radius:2px;
+      background: inherit;
+      filter: blur(.2px);
+    }
+    .sparkle:before{ transform: rotate(45deg); }
+    .sparkle:after{ transform: rotate(-45deg); opacity:.9; }
+    @keyframes floaty{
+      0%{ transform: translateY(30px) rotate(45deg) scale(.85); opacity:.0; }
+      10%{ opacity:.8; }
+      50%{ opacity:.85; }
+      100%{ transform: translateY(-120vh) rotate(45deg) scale(1.15); opacity:0; }
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; position:relative; z-index:1; }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.12));
+      border-bottom: 1px solid rgba(255, 183, 214, .35);
+    }
+    html[data-theme="dark"] header{
+      background: linear-gradient(180deg, rgba(15,12,18,.62), rgba(15,12,18,.20));
+      border-bottom: 1px solid rgba(255, 216, 77, .10);
+    }
+
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 12px 0;
+      gap: 12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.35);
+      border:1px solid rgba(255,183,214,.35);
+    }
+    html[data-theme="dark"] .brand{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,216,77,.14);
+    }
+    .logo{
+      width:30px; height:30px; border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,222,89,.9), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(255,79,162,.65), transparent 62%),
+        linear-gradient(135deg, rgba(255,183,214,.75), rgba(185,236,255,.65));
+      box-shadow: 0 10px 22px rgba(255, 79, 162, .18);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-12px;
+      background: conic-gradient(from 0deg, transparent, rgba(255,222,89,.8), transparent, rgba(185,236,255,.75), transparent);
+      animation: spin 6.5s linear infinite;
+      opacity:.55;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    .brand .title{
+      display:flex; flex-direction:column;
+      line-height:1.05;
+    }
+    .brand strong{ font-size: 14px; letter-spacing:.2px; }
+    .brand span{ font-size:12px; color:var(--muted); }
+
+    .navlinks{
+      display:flex; flex-wrap:wrap; gap: 6px;
+      align-items:center; justify-content:flex-end;
+    }
+
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,183,214,.42);
+      background: rgba(255,255,255,.42);
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      cursor:pointer;
+      user-select:none;
+      box-shadow: 0 8px 18px rgba(36, 15, 34, .06);
+    }
+    html[data-theme="dark"] .chip{
+      border: 1px solid rgba(255,216,77,.18);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 10px 22px rgba(0,0,0,.25);
+    }
+    .chip:hover{
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.58);
+    }
+    html[data-theme="dark"] .chip:hover{ background: rgba(255,255,255,.09); }
+    .chip:active{ transform: translateY(0px) scale(.98); }
+    .chip .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,222,89,.18);
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,79,162,.25);
+      background: linear-gradient(135deg, rgba(255,222,89,.92), rgba(255,183,214,.78));
+      box-shadow: 0 14px 28px rgba(255, 79, 162, .14);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      cursor:pointer;
+      font-weight: 650;
+      letter-spacing: .2px;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      box-shadow: var(--shadow2);
+      filter: saturate(1.05);
+    }
+    .btn:active{ transform: translateY(0px) scale(.98); }
+    .btn.secondary{
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,183,214,.45);
+      box-shadow: 0 12px 24px rgba(36, 15, 34, .08);
+      font-weight: 620;
+    }
+    html[data-theme="dark"] .btn.secondary{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,216,77,.18);
+    }
+
+    select.lang{
+      border-radius: 999px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,183,214,.42);
+      background: rgba(255,255,255,.42);
+      color: var(--text);
+      outline:none;
+      cursor:pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    html[data-theme="dark"] select.lang{
+      border: 1px solid rgba(255,216,77,.18);
+      background: rgba(255,255,255,.06);
+    }
+    select.lang:focus{ box-shadow: var(--ring); }
+
+    .hero{ padding: 38px 0 18px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+
+    .panel{
+      border-radius: var(--r-xl);
+      border: 1px solid rgba(255,183,214,.35);
+      background: radial-gradient(600px 260px at 20% 10%, rgba(255,222,89,.30), transparent 60%),
+                radial-gradient(520px 260px at 90% 20%, rgba(255,79,162,.22), transparent 62%),
+                rgba(255,255,255,.35);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    html[data-theme="dark"] .panel{
+      border: 1px solid rgba(255,216,77,.14);
+      background: radial-gradient(600px 260px at 20% 10%, rgba(255,216,77,.20), transparent 60%),
+                radial-gradient(520px 260px at 90% 20%, rgba(255,86,173,.16), transparent 62%),
+                rgba(255,255,255,.05);
+    }
+
+    .panel:before{
+      content:"";
+      position:absolute;
+      inset:-80px;
+      background: conic-gradient(from 0deg,
+        transparent, rgba(255,222,89,.35), transparent,
+        rgba(185,236,255,.30), transparent,
+        rgba(255,79,162,.25), transparent);
+      animation: spin 12s linear infinite;
+      opacity:.55;
+      pointer-events:none;
+    }
+    .panel > *{ position:relative; z-index:1; }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(255,183,214,.42);
+      width: fit-content;
+      box-shadow: 0 10px 22px rgba(36, 15, 34, .06);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    html[data-theme="dark"] .kicker{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,216,77,.16);
+    }
+    .kicker .star{
+      width:10px; height:10px;
+      background: var(--accent);
+      border-radius:2px;
+      transform: rotate(45deg);
+      box-shadow: 0 0 0 6px rgba(255,222,89,.18);
+    }
+
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 3.3vw, 46px);
+      letter-spacing: .2px;
+      line-height: 1.05;
+    }
+    .subtitle{
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 58ch;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-grid{ display:grid; grid-template-columns: 1fr; gap: 12px; }
+    .mini-card{
+      border-radius: var(--r-xl);
+      border:1px solid rgba(255,183,214,.35);
+      background: rgba(255,255,255,.38);
+      box-shadow: 0 14px 28px rgba(36, 15, 34, .08);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    html[data-theme="dark"] .mini-card{
+      border:1px solid rgba(255,216,77,.14);
+      background: rgba(255,255,255,.05);
+      box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    }
+    .mini-card:hover{
+      transform: translateY(-6px) rotate(-.2deg);
+      box-shadow: var(--shadow2);
+      border-color: rgba(255,79,162,.30);
+    }
+    .mini-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: linear-gradient(135deg, rgba(255,222,89,.20), rgba(255,79,162,.10), rgba(185,236,255,.15));
+      opacity:.85;
+      filter: blur(18px);
+      pointer-events:none;
+    }
+    .mini-card > *{ position:relative; z-index:1; }
+
+    .avatar{
+      width: 64px; height: 64px; border-radius: 22px;
+      background: radial-gradient(circle at 25% 25%, rgba(255,222,89,.95), transparent 58%),
+                radial-gradient(circle at 70% 70%, rgba(255,79,162,.55), transparent 62%),
+                linear-gradient(135deg, rgba(255,183,214,.85), rgba(185,236,255,.70));
+      box-shadow: 0 18px 40px rgba(255,79,162,.16);
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar:after{
+      content:"";
+      position:absolute; inset:-40px;
+      background: conic-gradient(from 0deg, transparent, rgba(255,222,89,.7), transparent, rgba(255,255,255,.40), transparent);
+      animation: spin 7.8s linear infinite;
+      opacity:.65;
+    }
+
+    .mini-head{ display:flex; align-items:center; gap:12px; margin-bottom: 10px; }
+    .mini-title{ display:flex; flex-direction:column; gap:2px; }
+    .mini-title strong{ font-size: 16px; }
+    .mini-title span{ font-size: 12.5px; color: var(--muted); }
+
+    .contact-row{ display:flex; flex-wrap:wrap; gap: 10px; margin-top: 10px; }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255,79,162,.28);
+      background: rgba(255,255,255,.46);
+      cursor:pointer;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      user-select:none;
+    }
+    html[data-theme="dark"] .pill{
+      background: rgba(255,255,255,.06);
+      border: 1px dashed rgba(255,216,77,.20);
+    }
+    .pill:hover{ transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(255,79,162,.45); }
+    .pill:focus{ outline:none; box-shadow: var(--ring2); }
+
+    section{ padding: 16px 0; }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap: 12px;
+      margin: 12px 0 12px;
+    }
+    .section-title h2{ margin:0; font-size: 22px; letter-spacing:.2px; }
+    .section-title p{ margin:0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+    .grid{ display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+
+    .card{
+      border-radius: var(--r-xl);
+      border: 1px solid rgba(255,183,214,.35);
+      background: rgba(255,255,255,.36);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, filter .28s ease;
+    }
+    html[data-theme="dark"] .card{
+      border: 1px solid rgba(255,216,77,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .card:hover{
+      transform: translateY(-7px) rotate(-.12deg);
+      box-shadow: var(--shadow2);
+      border-color: rgba(255,79,162,.35);
+      filter: saturate(1.02);
+    }
+    .card:active{ transform: translateY(-2px) scale(.99); }
+
+    .card .inner{ padding: 18px; }
+    .muted{ color: var(--muted); }
+
+    .tags{ display:flex; flex-wrap:wrap; gap:10px; }
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.52);
+      border: 1px solid rgba(255,183,214,.35);
+      box-shadow: 0 12px 24px rgba(36, 15, 34, .06);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    html[data-theme="dark"] .tag{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,216,77,.14);
+      box-shadow: 0 14px 30px rgba(0,0,0,.28);
+    }
+    .tag:hover{ transform: translateY(-3px); box-shadow: var(--shadow); }
+    .tag i{
+      width:10px; height:10px; border-radius: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      transform: rotate(45deg);
+      box-shadow: 0 0 0 6px rgba(255,222,89,.14);
+    }
+
+    .works{
+      grid-column: span 12;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+    @media (max-width: 980px){ .works{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 640px){ .works{ grid-template-columns: 1fr; } }
+
+    .work{
+      border-radius: var(--r-xl);
+      border: 1px solid rgba(255,183,214,.35);
+      background: rgba(255,255,255,.30);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      cursor:pointer;
+      position:relative;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    html[data-theme="dark"] .work{
+      border: 1px solid rgba(255,216,77,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .work:hover{
+      transform: translateY(-9px) rotate(-.16deg);
+      box-shadow: var(--shadow2);
+      border-color: rgba(255,79,162,.35);
+    }
+
+    .thumb{
+      aspect-ratio: 4/3;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,222,89,.55), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(255,79,162,.35), transparent 62%),
+        linear-gradient(135deg, rgba(255,183,214,.55), rgba(185,236,255,.45));
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+      filter: saturate(1.03);
+      transform: scale(1.01);
+      transition: transform .5s ease;
+    }
+    .work:hover .thumb img{ transform: scale(1.06); }
+
+    .thumb .shine{
+      position:absolute; inset:-60px;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: rotate(12deg) translateX(-40%);
+      opacity:.55;
+      animation: shine 2.8s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes shine{
+      0%{ transform: rotate(12deg) translateX(-60%); opacity:.0; }
+      30%{ opacity:.55; }
+      50%{ opacity:.25; }
+      100%{ transform: rotate(12deg) translateX(80%); opacity:0; }
+    }
+
+    .work .meta{ padding: 14px 16px 16px; }
+    .work .meta strong{
+      display:block;
+      font-size: 16px;
+      margin-bottom: 6px;
+      letter-spacing:.2px;
+    }
+    .work .meta p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+      min-height: 2.8em;
+    }
+    .badge-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 10px; }
+    .badge{
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,183,214,.35);
+      background: rgba(255,255,255,.50);
+      box-shadow: 0 10px 20px rgba(36, 15, 34, .06);
+    }
+    html[data-theme="dark"] .badge{
+      border: 1px solid rgba(255,216,77,.14);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 12px 26px rgba(0,0,0,.30);
+    }
+
+    .work .tools{
+      position:absolute;
+      top:10px; right:10px;
+      display:flex; gap:8px;
+      z-index:3;
+      opacity:0;
+      transform: translateY(-4px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .work:hover .tools{ opacity:1; transform: translateY(0); }
+    .iconbtn{
+      border-radius: 999px;
+      border: 1px solid rgba(255,183,214,.35);
+      background: rgba(255,255,255,.62);
+      padding: 9px 10px;
+      cursor:pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+    }
+    html[data-theme="dark"] .iconbtn{
+      border: 1px solid rgba(255,216,77,.14);
+      background: rgba(15,12,18,.55);
+      color: var(--text);
+    }
+
+    .assets{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gap);
+    }
+    @media (max-width: 980px){ .assets{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 560px){ .assets{ grid-template-columns: 1fr; } }
+    .asset{
+      border-radius: var(--r-xl);
+      border: 1px solid rgba(255,183,214,.35);
+      background: rgba(255,255,255,.32);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      transition: transform .28s ease, box-shadow .28s ease;
+      cursor:pointer;
+      position:relative;
+    }
+    html[data-theme="dark"] .asset{
+      border: 1px solid rgba(255,216,77,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .asset:hover{ transform: translateY(-8px); box-shadow: var(--shadow2); }
+    .asset .swatch{
+      height: 92px;
+      background: linear-gradient(135deg, rgba(255,222,89,.60), rgba(255,79,162,.35), rgba(185,236,255,.40));
+      position:relative;
+    }
+    .asset .swatch:after{
+      content:"";
+      position:absolute; inset:-40px;
+      background: conic-gradient(from 0deg, transparent, rgba(255,255,255,.60), transparent, rgba(255,222,89,.55), transparent);
+      animation: spin 9.5s linear infinite;
+      opacity:.35;
+      pointer-events:none;
+    }
+    .asset .inner{ padding: 14px 16px 16px; }
+    .asset strong{ display:block; margin-bottom: 6px; }
+    .asset p{ margin:0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .timeline{ display:grid; gap: 12px; }
+    .entry{
+      border-radius: var(--r-xl);
+      border: 1px solid rgba(255,183,214,.35);
+      background: rgba(255,255,255,.34);
+      box-shadow: var(--shadow);
+      padding: 16px 16px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    html[data-theme="dark"] .entry{
+      border: 1px solid rgba(255,216,77,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .entry:hover{ transform: translateY(-5px); box-shadow: var(--shadow2); }
+    .entry .row{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+    }
+    .entry .date{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,183,214,.35);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    html[data-theme="dark"] .entry .date{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,216,77,.14);
+    }
+    .entry h3{ margin: 10px 0 6px; font-size: 16px; }
+    .entry p{ margin:0; color: var(--muted); line-height: 1.7; font-size: 13.8px; }
+
+    footer{ padding: 26px 0 44px; color: var(--muted); font-size: 13px; }
+
+    .to-top{
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 60;
+      opacity:0;
+      transform: translateY(10px);
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .to-top.show{
+      opacity:1;
+      transform: translateY(0);
+      pointer-events:auto;
+    }
+
+    dialog{
+      width:min(920px, calc(100% - 26px));
+      border: none;
+      border-radius: var(--r-xl);
+      background: rgba(255,255,255,.85);
+      color: var(--text);
+      box-shadow: 0 30px 120px rgba(0,0,0,.35);
+      padding: 0;
+      overflow:hidden;
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+    html[data-theme="dark"] dialog{ background: rgba(15,12,18,.82); }
+    dialog::backdrop{
+      background: rgba(0,0,0,.38);
+      backdrop-filter: blur(8px);
+    }
+    .modal{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 0;
+      min-height: 420px;
+    }
+    @media (max-width: 840px){ .modal{ grid-template-columns: 1fr; } }
+    .modal .preview{
+      background: #00000010;
+      aspect-ratio: 4/3;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .modal .preview img{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+    }
+    .modal .info{ padding: 18px 18px 16px; }
+    .modal .info h3{ margin: 4px 0 8px; font-size: 18px; }
+    .modal .info p{ margin: 0 0 12px; color: var(--muted); line-height: 1.7; font-size: 13.8px; }
+    .modal .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px; }
+
+    .close{
+      position:absolute;
+      top: 10px; right: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,183,214,.35);
+      background: rgba(255,255,255,.55);
+      padding: 10px 12px;
+      cursor:pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      z-index: 3;
+    }
+    html[data-theme="dark"] .close{
+      border: 1px solid rgba(255,216,77,.14);
+      background: rgba(255,255,255,.06);
+    }
+    .close:hover{ transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    .reveal{
+      opacity:0;
+      transform: translateY(14px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.show{ opacity:1; transform: translateY(0); }
+
+    @media print{
+      header, .to-top, .sparkle-layer, .no-print{ display:none !important; }
+      body{ background: #fff !important; color: #111 !important; }
+      .panel, .card, .mini-card, .work, .asset, .entry{
+        background: #fff !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+      }
+      a{ text-decoration:none !important; }
+      .container{ width: 100% !important; margin: 0 !important; }
+      section{ padding: 10px 0 !important; }
+    }
+
+    .breath{ animation: breath 3.4s ease-in-out infinite; }
+    @keyframes breath{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-3px); } }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal{ opacity:1 !important; transform:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sparkle-layer" aria-hidden="true" id="sparkles"></div>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Home">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="title">
+            <strong data-i18n="brandName">大小姐</strong>
+            <span data-i18n="brandSub">绘图作品 · 闪闪素材 · 空间记录</span>
+          </div>
+        </a>
+
+        <div class="navlinks no-print">
+          <a class="chip" href="#about"><span class="dot"></span><span data-i18n="navAbout">关于我</span></a>
+          <a class="chip" href="#skills"><span class="dot"></span><span data-i18n="navSkills">技能</span></a>
+          <a class="chip" href="#works"><span class="dot"></span><span data-i18n="navWorks">作品</span></a>
+          <a class="chip" href="#assets"><span class="dot"></span><span data-i18n="navAssets">素材</span></a>
+          <a class="chip" href="#space"><span class="dot"></span><span data-i18n="navSpace">空间记录</span></a>
+
+          <select class="lang" id="lang" aria-label="Language">
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="ja">日本語</option>
+          </select>
+
+          <button class="chip" id="themeBtn" type="button" aria-label="Toggle theme">
+            <span class="dot" style="background:var(--hot)"></span>
+            <span data-i18n="toggleTheme">暗黑模式</span>
+          </button>
+
+          <button class="btn secondary" id="printBtn" type="button">
+            🖨️ <span data-i18n="print">打印</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="panel reveal">
+            <div class="kicker breath">
+              <span class="star" aria-hidden="true"></span>
+              <span data-i18n="kicker">日系软萌 · 甜酷闪闪 ✨</span>
+            </div>
+
+            <h1>
+              <span data-i18n="heroTitle1">你好，我是</span>
+              <span style="background:linear-gradient(135deg,var(--accent),var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent;">
+                <span data-i18n="heroName">大小姐</span>
+              </span>
+              <span data-i18n="heroTitle2">。</span>
+            </h1>
+
+            <p class="subtitle" data-i18n="heroSub">
+              这里是大小姐的光之领地：画画、收藏闪闪、记录空间与灵感。甜是底色，酷是态度；今天也要把日常变成作品✨
+            </p>
+
+            <div class="hero-actions no-print">
+              <a class="btn" href="#works">✨ <span data-i18n="ctaWorks">看作品</span></a>
+              <a class="btn secondary" href="#space">🫧 <span data-i18n="ctaSpace">看空间记录</span></a>
+              <button class="btn secondary" id="copyEmailBtn" type="button">📎 <span data-i18n="copyEmail">一键复制邮箱</span></button>
+              <button class="btn secondary" id="copyWeChatBtn" type="button">🫶 <span data-i18n="copyWeChat">一键复制微信</span></button>
+            </div>
+
+            <p class="muted" style="margin:14px 0 0; font-size:12.5px;" data-i18n="heroTip">
+              小提示：你可以在“作品”里一键导入本地图片，自动生成作品库；暗黑模式和多语言切换在右上角。
+            </p>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card reveal">
+              <div class="mini-head">
+                <div class="avatar" aria-hidden="true"></div>
+                <div class="mini-title">
+                  <strong data-i18n="cardMeTitle">大小姐名刺</strong>
+                  <span data-i18n="cardMeSub">可爱是本能，强是选择（甜酷）</span>
+                </div>
+              </div>
+
+              <div class="contact-row no-print">
+                <button class="pill" id="emailPill" type="button">✉️ <span data-i18n="email">邮箱</span></button>
+                <button class="pill" id="wechatPill" type="button">💬 <span data-i18n="wechat">微信</span></button>
+                <a class="pill" href="#assets">🧷 <span data-i18n="assets">素材库</span></a>
+                <a class="pill" href="#about">🌙 <span data-i18n="about">关于我</span></a>
+              </div>
+
+              <p class="muted" style="margin:12px 0 0; line-height:1.7; font-size:13.5px;" data-i18n="cardMeText">
+                把这里当成一个温柔的小主页：作品、素材、空间记录都在。你可以随时把内容替换成你的真实信息。
+              </p>
+            </div>
+
+            <div class="mini-card reveal">
+              <strong style="display:block; margin-bottom:8px;" data-i18n="quickTitle">快速入口</strong>
+              <div class="tags no-print">
+                <a class="tag" href="#works"><i></i><span data-i18n="quickWorks">最新作品</span></a>
+                <a class="tag" href="#assets"><i></i><span data-i18n="quickAssets">常用素材</span></a>
+                <a class="tag" href="#space"><i></i><span data-i18n="quickSpace">空间更新</span></a>
+                <button class="tag" id="scrollTopTag" type="button"><i></i><span data-i18n="quickTop">回到顶部</span></button>
+              </div>
+              <p class="muted" style="margin:10px 0 0; line-height:1.7; font-size:13.5px;" data-i18n="quickText">
+                悬浮卡片、渐入动效、光泽扫过都安排了。你只管把内容填满就会很“封面级”✨
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="section-title">
+          <div>
+            <h2 data-i18n="aboutTitle">关于我</h2>
+            <p data-i18n="aboutDesc">简短自我介绍：风格、兴趣、正在做的事。</p>
+          </div>
+          <div class="no-print">
+            <button class="chip" id="copyIntroBtn" type="button"><span class="dot"></span><span data-i18n="copyIntro">复制简介</span></button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card" style="grid-column: span 12;">
+            <div class="inner">
+              <p style="margin:0; line-height:1.85;" id="introText" data-i18n="aboutText">
+                我喜欢用温柔的色彩讲故事：浅粉是空气，亮黄是心跳，blingbling 是呼吸里的小星星。这里放我的绘图作品，也会记录我在搭建的空间——它像一个会长大的小宇宙，装着灵感、秩序、和一点点可爱的小倔强。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <div class="section-title">
+          <div>
+            <h2 data-i18n="skillsTitle">技能</h2>
+            <p data-i18n="skillsDesc">你可以把这些标签换成你真实的技能/工具。</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card" style="grid-column: span 12;">
+            <div class="inner">
+              <div class="tags">
+                <span class="tag"><i></i><span data-i18n="skill1">插画 / 绘图</span></span>
+                <span class="tag"><i></i><span data-i18n="skill2">角色设计</span></span>
+                <span class="tag"><i></i><span data-i18n="skill3">氛围构图</span></span>
+                <span class="tag"><i></i><span data-i18n="skill4">配色（浅粉 + 亮黄）</span></span>
+                <span class="tag"><i></i><span data-i18n="skill5">素材整理</span></span>
+                <span class="tag"><i></i><span data-i18n="skill6">空间记录 / 规划</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="works" class="reveal">
+        <div class="section-title">
+          <div>
+            <h2 data-i18n="worksTitle">作品</h2>
+            <p data-i18n="worksDesc">点开卡片可预览大图。你可以一键导入本地图片，自动生成作品库。</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="chip" id="shuffleBtn" type="button"><span class="dot"></span><span data-i18n="shuffle">随机闪一下✨</span></button>
+            <button class="chip" id="addWorksFromFilesBtn" type="button"><span class="dot"></span>📸 <span data-i18n="addWorks">导入图片（本地）</span></button>
+            <button class="chip" id="exportWorksBtn" type="button"><span class="dot"></span>💾 <span data-i18n="exportWorks">导出作品库（works.json）</span></button>
+            <button class="chip" id="importWorksBtn" type="button"><span class="dot"></span>📥 <span data-i18n="importWorks">导入作品库（works.json）</span></button>
+            <button class="chip" id="clearWorksBtn" type="button"><span class="dot" style="background:var(--hot)"></span><span data-i18n="clearWorks">清空作品库（本机）</span></button>
+          </div>
+        </div>
+
+        <div class="works" id="worksGrid"></div>
+      </section>
+
+      <section id="assets" class="reveal">
+        <div class="section-title">
+          <div>
+            <h2 data-i18n="assetsTitle">素材库</h2>
+            <p data-i18n="assetsDesc">可以放你的笔刷、调色、纹理、字体、常用链接等。</p>
+          </div>
+          <div class="no-print">
+            <button class="chip" id="copyPaletteBtn" type="button"><span class="dot"></span><span data-i18n="copyPalette">复制配色</span></button>
+          </div>
+        </div>
+
+        <div class="assets">
+          <div class="asset" data-copy="浅粉：#fff7fb｜亮黄：#ffde59｜甜酷粉：#ff4fa2｜天空蓝：#b9ecff">
+            <div class="swatch"></div>
+            <div class="inner">
+              <strong data-i18n="asset1Title">我的配色</strong>
+              <p data-i18n="asset1Desc">浅粉 + 亮黄 + 一点甜酷粉，再来点天空蓝。</p>
+            </div>
+          </div>
+
+          <div class="asset" data-copy="笔刷：你可以在这里写下载链接或文件名">
+            <div class="swatch"></div>
+            <div class="inner">
+              <strong data-i18n="asset2Title">笔刷</strong>
+              <p data-i18n="asset2Desc">常用笔刷集合（点我复制占位内容）。</p>
+            </div>
+          </div>
+
+          <div class="asset" data-copy="纹理：纸感 / 颗粒 / 柔光">
+            <div class="swatch"></div>
+            <div class="inner">
+              <strong data-i18n="asset3Title">纹理</strong>
+              <p data-i18n="asset3Desc">纸感、颗粒、柔光的小心机。</p>
+            </div>
+          </div>
+
+          <div class="asset" data-copy="字体：文艺圆润；中文/日文建议同系列">
+            <div class="swatch"></div>
+            <div class="inner">
+              <strong data-i18n="asset4Title">字体</strong>
+              <p data-i18n="asset4Desc">不生硬的文艺感（点我复制占位）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="space" class="reveal">
+        <div class="section-title">
+          <div>
+            <h2 data-i18n="spaceTitle">空间记录</h2>
+            <p data-i18n="spaceDesc">像日记一样记录：布置、收纳、灵感、进度。</p>
+          </div>
+          <div class="no-print">
+            <button class="chip" id="addEntryBtn" type="button"><span class="dot"></span><span data-i18n="addEntry">添加一条（本地）</span></button>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="entry">
+            <div class="row">
+              <span class="date">🗓️ <span data-i18n="sampleDate1">2026-01-11</span></span>
+              <span class="muted" data-i18n="sampleMood1">心情：blingbling 想整理一下✨</span>
+            </div>
+            <h3 data-i18n="sampleTitle1">空间小更新：光线更舒服了</h3>
+            <p data-i18n="sampleText1">今天把桌面分区重新整理，灵感区和收纳区终于不打架了。记录一下：把常用素材放到同一处，效率会上来。</p>
+          </div>
+
+          <div class="entry">
+            <div class="row">
+              <span class="date">🗓️ <span data-i18n="sampleDate2">2026-01-08</span></span>
+              <span class="muted" data-i18n="sampleMood2">心情：甜酷上线😎</span>
+            </div>
+            <h3 data-i18n="sampleTitle2">想做一面“作品墙”</h3>
+            <p data-i18n="sampleText2">计划：把最近的 6 张作品做成小卡片贴上去。每次走过都能看到自己的进步，会很有力量。</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="reveal">
+        <div class="grid">
+          <div class="card" style="grid-column: span 12;">
+            <div class="inner">
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+                <div>
+                  <strong data-i18n="footerTitle">谢谢你来我的小宇宙</strong>
+                  <div class="muted" style="margin-top:6px; line-height:1.7;" data-i18n="footerText">
+                    这个网页是单文件：你可以随时复制、改内容、换图片、打印成一份漂亮的“作品页”。
+                  </div>
+                </div>
+                <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button class="btn secondary" id="exportBtn" type="button">💾 <span data-i18n="export">导出数据（本地）</span></button>
+                  <button class="btn secondary" id="importBtn" type="button">📥 <span data-i18n="import">导入数据（本地）</span></button>
+                </div>
+              </div>
+              <div class="muted" style="margin-top:10px; font-size:12.5px;">
+                <span data-i18n="footerNote">小提示：页面内容的“本地添加/导入导出”只会存在你当前浏览器里，不会上传到任何地方。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="to-top no-print" id="toTop">
+      <button class="btn" type="button" id="toTopBtn">⬆️ <span data-i18n="toTop">回到顶部</span></button>
+    </div>
+
+    <dialog id="viewer">
+      <button class="close" id="closeViewer" type="button">✖</button>
+      <div class="modal">
+        <div class="preview">
+          <img id="viewerImg" alt="Preview" src="" />
+        </div>
+        <div class="info">
+          <h3 id="viewerTitle">作品</h3>
+          <p id="viewerDesc">描述</p>
+          <div class="badge-row" id="viewerTags"></div>
+          <div class="actions no-print">
+            <button class="btn secondary" id="copyWorkInfo" type="button">📎 <span data-i18n="copyWork">复制作品信息</span></button>
+            <button class="btn" id="openImgBtn" type="button">✨ <span data-i18n="openImg">打开图片</span></button>
+          </div>
+          <p class="muted" style="margin-top:10px; font-size:12.5px;" data-i18n="viewerTip">
+            导入本地图片后，作品卡片会自动使用 images/ 文件夹下的路径（例如 images/0001.jpg）。
+          </p>
+        </div>
+      </div>
+    </dialog>
+
+    <input class="no-print" type="file" id="importFile" accept="application/json" style="display:none;" />
+    <input class="no-print" type="file" id="importWorksFile" accept="application/json" style="display:none;" />
+    <input class="no-print" type="file" id="pickImages" accept="image/*" multiple style="display:none;" />
+  </main>
+
+  <script>
+    const I18N = {
+      zh: {
+        brandName: "大小姐",
+        brandSub: "绘图作品 · 闪闪素材 · 空间记录",
+        navAbout: "关于我",
+        navSkills: "技能",
+        navWorks: "作品",
+        navAssets: "素材",
+        navSpace: "空间记录",
+        toggleTheme: "暗黑模式",
+        print: "打印",
+        kicker: "日系软萌 · 甜酷闪闪 ✨",
+        heroTitle1: "你好，我是",
+        heroName: "大小姐",
+        heroTitle2: "。",
+        heroSub: "这里是大小姐的光之领地：画画、收藏闪闪、记录空间与灵感。甜是底色，酷是态度；今天也要把日常变成作品✨",
+        ctaWorks: "看作品",
+        ctaSpace: "看空间记录",
+        copyEmail: "一键复制邮箱",
+        copyWeChat: "一键复制微信",
+        heroTip: "小提示：你可以在“作品”里一键导入本地图片，自动生成作品库；暗黑模式和多语言切换在右上角。",
+        cardMeTitle: "大小姐名刺",
+        cardMeSub: "可爱是本能，强是选择（甜酷）",
+        email: "邮箱",
+        wechat: "微信",
+        assets: "素材库",
+        about: "关于我",
+        cardMeText: "把这里当成一个温柔的小主页：作品、素材、空间记录都在。你可以随时把内容替换成你的真实信息。",
+        quickTitle: "快速入口",
+        quickWorks: "最新作品",
+        quickAssets: "常用素材",
+        quickSpace: "空间更新",
+        quickTop: "回到顶部",
+        quickText: "悬浮卡片、渐入动效、光泽扫过都安排了。你只管把内容填满就会很“封面级”✨",
+        aboutTitle: "关于我",
+        aboutDesc: "简短自我介绍：风格、兴趣、正在做的事。",
+        copyIntro: "复制简介",
+        aboutText: "我喜欢用温柔的色彩讲故事：浅粉是空气，亮黄是心跳，blingbling 是呼吸里的小星星。这里放我的绘图作品，也会记录我在搭建的空间——它像一个会长大的小宇宙，装着灵感、秩序、和一点点可爱的小倔强。",
+        skillsTitle: "技能",
+        skillsDesc: "你可以把这些标签换成你真实的技能/工具。",
+        skill1: "插画 / 绘图",
+        skill2: "角色设计",
+        skill3: "氛围构图",
+        skill4: "配色（浅粉 + 亮黄）",
+        skill5: "素材整理",
+        skill6: "空间记录 / 规划",
+        worksTitle: "作品",
+        worksDesc: "点开卡片可预览大图。你可以一键导入本地图片，自动生成作品库。",
+        shuffle: "随机闪一下✨",
+        addWorks: "导入图片（本地）",
+        exportWorks: "导出作品库（works.json）",
+        importWorks: "导入作品库（works.json）",
+        clearWorks: "清空作品库（本机）",
+        assetsTitle: "素材库",
+        assetsDesc: "可以放你的笔刷、调色、纹理、字体、常用链接等。",
+        copyPalette: "复制配色",
+        asset1Title: "我的配色",
+        asset1Desc: "浅粉 + 亮黄 + 一点甜酷粉，再来点天空蓝。",
+        asset2Title: "笔刷",
+        asset2Desc: "常用笔刷集合（点我复制占位内容）。",
+        asset3Title: "纹理",
+        asset3Desc: "纸感、颗粒、柔光的小心机。",
+        asset4Title: "字体",
+        asset4Desc: "不生硬的文艺感（点我复制占位）。",
+        spaceTitle: "空间记录",
+        spaceDesc: "像日记一样记录：布置、收纳、灵感、进度。",
+        addEntry: "添加一条（本地）",
+        sampleDate1: "2026-01-11",
+        sampleMood1: "心情：blingbling 想整理一下✨",
+        sampleTitle1: "空间小更新：光线更舒服了",
+        sampleText1: "今天把桌面分区重新整理，灵感区和收纳区终于不打架了。记录一下：把常用素材放到同一处，效率会上来。",
+        sampleDate2: "2026-01-08",
+        sampleMood2: "心情：甜酷上线😎",
+        sampleTitle2: "想做一面“作品墙”",
+        sampleText2: "计划：把最近的 6 张作品做成小卡片贴上去。每次走过都能看到自己的进步，会很有力量。",
+        footerTitle: "谢谢你来我的小宇宙",
+        footerText: "这个网页是单文件：你可以随时复制、改内容、换图片、打印成一份漂亮的“作品页”。",
+        export: "导出数据（本地）",
+        import: "导入数据（本地）",
+        footerNote: "小提示：页面内容的“本地添加/导入导出”只会存在你当前浏览器里，不会上传到任何地方。",
+        toTop: "回到顶部",
+        copyWork: "复制作品信息",
+        openImg: "打开图片",
+        viewerTip: "导入本地图片后，作品卡片会自动使用 images/ 文件夹下的路径（例如 images/0001.jpg）。"
+      },
+      en: { brandName:"Milady",brandSub:"Artwork · Sparkly Assets · Space Notes",navAbout:"About",navSkills:"Skills",navWorks:"Works",navAssets:"Assets",navSpace:"Space",toggleTheme:"Dark Mode",print:"Print",kicker:"Soft J-style · Sweet-cool sparkle ✨",heroTitle1:"Hi, I'm",heroName:"Milady",heroTitle2:".",heroSub:"Welcome to Milady’s glitter realm—artworks, sparkly resources, and space notes. Sweet at heart, cool by choice. Let’s turn everyday moments into works ✨.",ctaWorks:"View Works",ctaSpace:"Space Notes",copyEmail:"Copy Email",copyWeChat:"Copy WeChat",heroTip:"Tip: In Works, you can import local images to auto-build your gallery. Theme + language are top-right.",cardMeTitle:"Milady’s Card",cardMeSub:"Cute by nature, strong by choice (sweet-cool)",email:"Email",wechat:"WeChat",assets:"Assets",about:"About",cardMeText:"A cozy homepage for works, assets, and space notes. Swap in your real info anytime.",quickTitle:"Quick Links",quickWorks:"Latest Works",quickAssets:"Common Assets",quickSpace:"Space Updates",quickTop:"Back to Top",quickText:"Hover cards, reveal animations, and glossy shine are all here. Fill it up and it’ll feel cover-worthy ✨",aboutTitle:"About Me",aboutDesc:"A short intro: style, interests, what you're doing now.",copyIntro:"Copy Intro",aboutText:"I tell stories with gentle colors: pale pink is air, bright yellow is heartbeat, and blingbling is a tiny star in every breath. This page holds my art and a growing space journal—ideas, order, and a little stubborn cuteness.",skillsTitle:"Skills",skillsDesc:"Replace these tags with your real tools and strengths.",skill1:"Illustration / Drawing",skill2:"Character Design",skill3:"Mood Composition",skill4:"Color (Pale Pink + Bright Yellow)",skill5:"Asset Curation",skill6:"Space Notes / Planning",worksTitle:"Works",worksDesc:"Click a card to preview. Import local images to build your gallery automatically.",shuffle:"Sparkle Shuffle ✨",addWorks:"Import Images (Local)",exportWorks:"Export Gallery (works.json)",importWorks:"Import Gallery (works.json)",clearWorks:"Clear Gallery (Local)",assetsTitle:"Assets",assetsDesc:"Brushes, palettes, textures, fonts, handy links—put them here.",copyPalette:"Copy Palette",asset1Title:"My Palette",asset1Desc:"Pale pink + bright yellow + a hint of sweet-cool pink + sky blue.",asset2Title:"Brushes",asset2Desc:"Your brush set (click to copy placeholder).",asset3Title:"Textures",asset3Desc:"Paper grain, sparkle dust, soft glow.",asset4Title:"Fonts",asset4Desc:"Artful, rounded, not stiff (click to copy placeholder).",spaceTitle:"Space Notes",spaceDesc:"A journal of layout, storage, inspiration, and progress.",addEntry:"Add Entry (Local)",sampleDate1:"2026-01-11",sampleMood1:"Mood: sparkle tidy time ✨",sampleTitle1:"Small update: nicer light",sampleText1:"Re-zoned my desk; inspiration and storage stopped fighting. Keeping frequently used assets together boosts speed.",sampleDate2:"2026-01-08",sampleMood2:"Mood: sweet-cool 😎",sampleTitle2:"Planning a “work wall”",sampleText2:"Idea: print 6 recent works as mini cards. Seeing progress daily feels powerful.",footerTitle:"Thanks for visiting my tiny universe",footerText:"Single-file page: copy, edit, swap images, and print as a neat portfolio sheet.",export:"Export Data (Local)",import:"Import Data (Local)",footerNote:"Note: Add/import/export stays in your browser only—nothing is uploaded.",toTop:"Back to Top",copyWork:"Copy Work Info",openImg:"Open Image",viewerTip:"After importing, items use paths like images/0001.jpg (so keep your images in an images/ folder)." },
+      es: { brandName:"Reina",brandSub:"Arte · Recursos brillantes · Diario del espacio",navAbout:"Sobre mí",navSkills:"Habilidades",navWorks:"Obras",navAssets:"Recursos",navSpace:"Espacio",toggleTheme:"Modo oscuro",print:"Imprimir",kicker:"Suave estilo japonés · Dulce y cool ✨",heroTitle1:"Hola, soy",heroName:"Reina",heroTitle2:".",heroSub:"Bienvenid@ al reino brillante de Reina: obras, recursos con destellos y diario del espacio. Dulce por dentro, cool por fuera. Hoy también convertimos lo cotidiano en arte ✨.",ctaWorks:"Ver obras",ctaSpace:"Diario del espacio",copyEmail:"Copiar email",copyWeChat:"Copiar WeChat",heroTip:"Consejo: En ‘Obras’ puedes importar imágenes locales para crear la galería automáticamente.",cardMeTitle:"Tarjeta de Reina",cardMeSub:"Dulce por naturaleza, fuerte por elección (dulce-cool)",email:"Email",wechat:"WeChat",assets:"Recursos",about:"Sobre mí",cardMeText:"Una página acogedora para obras, recursos y notas del espacio. Cambia la info cuando quieras.",quickTitle:"Accesos rápidos",quickWorks:"Obras recientes",quickAssets:"Recursos comunes",quickSpace:"Actualizaciones",quickTop:"Arriba",quickText:"Tarjetas flotantes, animaciones y brillo. Rellénalo y quedará de portada ✨",aboutTitle:"Sobre mí",aboutDesc:"Una intro breve: estilo, intereses, lo que haces ahora.",copyIntro:"Copiar intro",aboutText:"Cuento historias con colores suaves: el rosa pálido es aire, el amarillo brillante es latido, y el brillo es una estrellita en cada respiración. Aquí guardo mi arte y un diario del espacio en crecimiento.",skillsTitle:"Habilidades",skillsDesc:"Cambia estas etiquetas por tus herramientas reales.",skill1:"Ilustración / Dibujo",skill2:"Diseño de personajes",skill3:"Composición / Atmósfera",skill4:"Color (Rosa pálido + Amarillo)",skill5:"Gestión de recursos",skill6:"Notas del espacio / Planificación",worksTitle:"Obras",worksDesc:"Haz clic para previsualizar. Importa imágenes locales para crear la galería.",shuffle:"Mezcla brillante ✨",addWorks:"Importar imágenes (local)",exportWorks:"Exportar galería (works.json)",importWorks:"Importar galería (works.json)",clearWorks:"Borrar galería (local)",assetsTitle:"Recursos",assetsDesc:"Pinceles, paletas, texturas, fuentes, enlaces útiles.",copyPalette:"Copiar paleta",asset1Title:"Mi paleta",asset1Desc:"Rosa pálido + amarillo + toque dulce-cool + azul cielo.",asset2Title:"Pinceles",asset2Desc:"Tu set de pinceles (clic para copiar).",asset3Title:"Texturas",asset3Desc:"Grano de papel, polvo brillante, luz suave.",asset4Title:"Fuentes",asset4Desc:"Artístico, redondeado, nada rígido (clic para copiar).",spaceTitle:"Diario del espacio",spaceDesc:"Registro de orden, almacenaje, inspiración y progreso.",addEntry:"Añadir (local)",sampleDate1:"2026-01-11",sampleMood1:"Ánimo: ordenar con brillo ✨",sampleTitle1:"Pequeña mejora: mejor luz",sampleText1:"Reorganicé mi mesa; inspiración y almacenaje dejaron de pelear. Tener lo esencial junto acelera el trabajo.",sampleDate2:"2026-01-08",sampleMood2:"Ánimo: dulce-cool 😎",sampleTitle2:"Quiero una “pared de obras”",sampleText2:"Plan: imprimir 6 obras como tarjetas. Ver avances cada día da fuerza.",footerTitle:"Gracias por visitar mi pequeño universo",footerText:"Archivo único: copia, edita, cambia imágenes e imprime como mini portfolio.",export:"Exportar (local)",import:"Importar (local)",footerNote:"Nota: todo queda en tu navegador; no se sube nada.",toTop:"Arriba",copyWork:"Copiar info",openImg:"Abrir imagen",viewerTip:"Tras importar, los elementos usan rutas como images/0001.jpg (mantén tus imágenes en una carpeta images/)." },
+      ja: { brandName:"お嬢様",brandSub:"作品・きらきら素材・空間の記",navAbout:"私について",navSkills:"スキル",navWorks:"作品",navAssets:"素材",navSpace:"空間記録",toggleTheme:"ダークモード",print:"印刷",kicker:"やわらか日系 · 甜酷きらきら ✨",heroTitle1:"こんにちは、",heroName:"お嬢様",heroTitle2:"です。",heroSub:"ここはお嬢様のきらめき領域。作品も素材も、空間の記録もぜんぶここに。やわらかいのに、ちゃんと強い。日常を作品に変える✨",ctaWorks:"作品を見る",ctaSpace:"空間記録を見る",copyEmail:"メールをコピー",copyWeChat:"WeChatをコピー",heroTip:"ヒント：「作品」でローカル画像を読み込んでギャラリーを自動作成できます。",cardMeTitle:"ミニ名刺",cardMeSub:"かわいいは本能、強さは選択（甘酷）",email:"メール",wechat:"WeChat",assets:"素材庫",about:"私について",cardMeText:"作品・素材・空間記録がまとまった小さなホーム。いつでも内容を差し替えられます。",quickTitle:"クイック",quickWorks:"最新作品",quickAssets:"よく使う素材",quickSpace:"空間アップデート",quickTop:"トップへ",quickText:"ホバー、フェードイン、つやの光…全部入れました。中身を埋めたら“表紙級”になります✨",aboutTitle:"私について",aboutDesc:"短い自己紹介：スタイル、興味、いまのこと。",copyIntro:"紹介文をコピー",aboutText:"やさしい色で物語を描くのが好き。淡いピンクは空気、明るい黄色は鼓動、きらきらは呼吸の中の小さな星。ここには作品と、育っていく空間の記録を置きます。",skillsTitle:"スキル",skillsDesc:"このタグをあなたの実際のスキルに置き換えてください。",skill1:"イラスト / ドローイング",skill2:"キャラクターデザイン",skill3:"雰囲気構図",skill4:"配色（淡ピンク + 明るい黄）",skill5:"素材整理",skill6:"空間メモ / 計画",worksTitle:"作品",worksDesc:"カードをクリックすると拡大プレビュー。ローカル画像を読み込んで自動でギャラリー化できます。",shuffle:"きらきらシャッフル ✨",addWorks:"画像を読み込む（ローカル）",exportWorks:"ギャラリーを書き出す（works.json）",importWorks:"ギャラリーを読み込む（works.json）",clearWorks:"ギャラリーを消す（ローカル）",assetsTitle:"素材",assetsDesc:"ブラシ、パレット、テクスチャ、フォント、リンクなど。",copyPalette:"配色をコピー",asset1Title:"私の配色",asset1Desc:"淡ピンク + 明るい黄 + 甜酷ピンク少し + 空色。",asset2Title:"ブラシ",asset2Desc:"よく使うブラシ（クリックでコピー）。",asset3Title:"テクスチャ",asset3Desc:"紙感、粒子、やわらかい光。",asset4Title:"フォント",asset4Desc:"硬くない文芸っぽさ（クリックでコピー）。",spaceTitle:"空間記録",spaceDesc:"レイアウト、収納、インスピレーション、進捗のメモ。",addEntry:"追加（ローカル）",sampleDate1:"2026-01-11",sampleMood1:"気分：きらきら整理✨",sampleTitle1:"小さな更新：光が気持ちいい",sampleText1:"机のゾーンを整理して、ひらめきと収納がケンカしなくなった。よく使う素材は同じ場所へ。",sampleDate2:"2026-01-08",sampleMood2:"気分：甜酷😎",sampleTitle2:"“作品ウォール”を作りたい",sampleText2:"最近の6枚をカードにして貼る予定。毎日成長が見えると強くなれる。",footerTitle:"小さな宇宙へようこそ",footerText:"単一ファイル：コピーして編集、画像差し替え、印刷して作品シートにもできます。",export:"エクスポート（ローカル）",import:"インポート（ローカル）",footerNote:"注：追加/インポート/エクスポートはブラウザ内だけ。アップロードされません。",toTop:"トップへ",copyWork:"作品情報をコピー",openImg:"画像を開く",viewerTip:"読み込み後は images/0001.jpg のようなパスで管理（images フォルダに画像を置いてね）。" }
+    };
+
+    // 真实信息：建议你改成占位，避免泄露
+    const PROFILE = {
+      email: "your@email.com",
+      wechat: "your_wechat_id"
+    };
+
+    const themeBtn = document.getElementById("themeBtn");
+    const setTheme = (t) => {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("theme", t);
+    };
+    const storedTheme = localStorage.getItem("theme");
+    if(storedTheme) setTheme(storedTheme);
+    else {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(prefersDark ? "dark" : "light");
+    }
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      setTheme(cur === "dark" ? "light" : "dark");
+      toast(cur === "dark" ? "☀️ Light mode" : "🌙 Dark mode");
+    });
+
+    const langSel = document.getElementById("lang");
+    const applyI18n = (lang) => {
+      const dict = I18N[lang] || I18N.zh;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if(dict[k] != null) el.textContent = dict[k];
+      });
+      localStorage.setItem("lang", lang);
+      document.documentElement.lang = (lang === "zh" ? "zh-CN" : lang);
+    };
+    const storedLang = localStorage.getItem("lang");
+    if(storedLang && I18N[storedLang]) langSel.value = storedLang;
+    applyI18n(langSel.value);
+    langSel.addEventListener("change", (e) => {
+      applyI18n(e.target.value);
+      toast("🌍 " + e.target.value.toUpperCase());
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    const toTop = document.getElementById("toTop");
+    const toTopBtn = document.getElementById("toTopBtn");
+    const scrollTopTag = document.getElementById("scrollTopTag");
+    const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    toTopBtn.addEventListener("click", scrollToTop);
+    scrollTopTag.addEventListener("click", scrollToTop);
+    window.addEventListener("scroll", () => {
+      if(window.scrollY > 520) toTop.classList.add("show");
+      else toTop.classList.remove("show");
+    });
+
+    let toastTimer = null;
+    const toastEl = document.createElement("div");
+    toastEl.style.cssText = `
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+      padding: 12px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,183,214,.35);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+      font-weight: 650; letter-spacing: .2px;
+      opacity: 0; pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 9999;
+    `;
+    document.body.appendChild(toastEl);
+    const toast = (msg) => {
+      toastEl.textContent = msg;
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      toastEl.style.background = dark ? "rgba(15,12,18,.72)" : "rgba(255,255,255,.72)";
+      toastEl.style.color = dark ? "#f6f2f8" : "#231f2a";
+      toastEl.style.borderColor = dark ? "rgba(255,216,77,.16)" : "rgba(255,183,214,.35)";
+      toastEl.style.opacity = "1";
+      toastEl.style.transform = "translateX(-50%) translateY(-4px)";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.style.opacity = "0";
+        toastEl.style.transform = "translateX(-50%) translateY(0)";
+      }, 1400);
+    };
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("📎 Copied!");
+      }catch(e){
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        toast("📎 Copied!");
+      }
+    }
+
+    const emailPill = document.getElementById("emailPill");
+    const wechatPill = document.getElementById("wechatPill");
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const copyWeChatBtn = document.getElementById("copyWeChatBtn");
+    const copyIntroBtn = document.getElementById("copyIntroBtn");
+    const copyPaletteBtn = document.getElementById("copyPaletteBtn");
+
+    const doCopyEmail = () => copyText(PROFILE.email);
+    const doCopyWeChat = () => copyText(PROFILE.wechat);
+    emailPill.addEventListener("click", doCopyEmail);
+    copyEmailBtn.addEventListener("click", doCopyEmail);
+    wechatPill.addEventListener("click", doCopyWeChat);
+    copyWeChatBtn.addEventListener("click", doCopyWeChat);
+
+    copyIntroBtn.addEventListener("click", () => {
+      const intro = document.getElementById("introText").textContent.trim();
+      copyText(intro);
+    });
+
+    copyPaletteBtn.addEventListener("click", () => {
+      copyText("浅粉 #fff7fb / 亮黄 #ffde59 / 甜酷粉 #ff4fa2 / 天空蓝 #b9ecff");
+    });
+
+    document.querySelectorAll(".asset").forEach(a => {
+      a.addEventListener("click", () => {
+        const v = a.getAttribute("data-copy") || "";
+        if(v) copyText(v);
+      });
+    });
+
+    // ====== ✅ 作品库补丁（本地管理、多图导入、works.json 导出/导入）======
+    const worksGrid = document.getElementById("worksGrid");
+    const addWorksFromFilesBtn = document.getElementById("addWorksFromFilesBtn");
+    const exportWorksBtn = document.getElementById("exportWorksBtn");
+    const importWorksBtn = document.getElementById("importWorksBtn");
+    const clearWorksBtn = document.getElementById("clearWorksBtn");
+    const importWorksFile = document.getElementById("importWorksFile");
+    const pickImages = document.getElementById("pickImages");
+    const STORAGE_WORKS = "sweetcool_works_v1";
+
+    function safeJsonParse(s, fallback){
+      try{ return JSON.parse(s); }catch{ return fallback; }
+    }
+    function loadWorks(){
+      const arr = safeJsonParse(localStorage.getItem(STORAGE_WORKS) || "[]", []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    function saveWorks(works){
+      localStorage.setItem(STORAGE_WORKS, JSON.stringify(works));
+    }
+    function fileNameToTitle(name){
+      const base = String(name || "").replace(/\.[a-z0-9]+$/i, "");
+      if(!base) return "作品";
+      return base.length > 18 ? base.slice(0, 18) + "…" : base;
+    }
+
+    function renderWorks(){
+      const works = loadWorks();
+      worksGrid.innerHTML = "";
+      if(works.length === 0){
+        const div = document.createElement("div");
+        div.className = "card";
+        div.style.gridColumn = "span 12";
+        div.innerHTML = `
+          <div class="inner">
+            <strong style="display:block; margin-bottom:6px;">✨ 作品库还是空的</strong>
+            <div class="muted" style="line-height:1.8;">
+              点击上面的「📸 导入图片（本地）」一次选很多张，就会自动生成作品卡片。<br/>
+              之后你还可以「✏️ 编辑」标题/描述/标签，再导出 works.json 备份。
+            </div>
+          </div>
+        `;
+        worksGrid.appendChild(div);
+        return;
+      }
+
+      works.forEach((w, idx) => {
+        const art = document.createElement("article");
+        art.className = "work";
+        art.dataset.index = String(idx);
+
+        const tags = Array.isArray(w.tags) ? w.tags : [];
+        const tagBadges = tags.slice(0, 4).map(t => `<span class="badge">${escapeHtml(t)}</span>`).join("");
+
+        art.innerHTML = `
+          <div class="tools no-print">
+            <button class="iconbtn" data-act="edit" title="Edit">✏️</button>
+            <button class="iconbtn" data-act="del" title="Delete">🗑️</button>
+          </div>
+          <div class="thumb">
+            <div class="shine" aria-hidden="true"></div>
+            <img alt="${escapeHtml(w.title || "Artwork")}" src="${escapeAttr(w.src || "")}" />
+          </div>
+          <div class="meta">
+            <strong>${escapeHtml(w.title || "作品")}</strong>
+            <p>${escapeHtml(w.desc || "")}</p>
+            <div class="badge-row">${tagBadges || `<span class="badge">✨</span>`}</div>
+          </div>
+        `;
+
+        art.addEventListener("click", (e) => {
+          const btn = e.target?.closest?.(".iconbtn");
+          if(btn) return;
+          openWorkFromData(w);
+        });
+
+        art.querySelectorAll(".iconbtn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const act = btn.getAttribute("data-act");
+            if(act === "edit") editWork(idx);
+            if(act === "del") deleteWork(idx);
+          });
+        });
+
+        worksGrid.appendChild(art);
+      });
+    }
+
+    function editWork(idx){
+      const works = loadWorks();
+      const w = works[idx];
+      if(!w) return;
+
+      const title = prompt("标题", w.title || fileNameToTitle(w.src));
+      if(title === null) return;
+
+      const desc = prompt("描述（可留空）", w.desc || "");
+      if(desc === null) return;
+
+      const tagsStr = prompt("标签（用逗号分隔，例如：插画,角色,日系）", (Array.isArray(w.tags) ? w.tags.join(",") : ""));
+      if(tagsStr === null) return;
+
+      const tags = tagsStr.split(",").map(s=>s.trim()).filter(Boolean);
+      works[idx] = { ...w, title: title.trim() || w.title, desc: desc.trim(), tags };
+      saveWorks(works);
+      renderWorks();
+      toast("✏️ Updated");
+    }
+
+    function deleteWork(idx){
+      const works = loadWorks();
+      if(!works[idx]) return;
+      if(!confirm("确定删除这一张吗？（只删作品条目，不会删你的图片文件）")) return;
+      works.splice(idx, 1);
+      saveWorks(works);
+      renderWorks();
+      toast("🗑️ Deleted");
+    }
+
+    addWorksFromFilesBtn.addEventListener("click", () => pickImages.click());
+
+    pickImages.addEventListener("change", async () => {
+      const files = Array.from(pickImages.files || []);
+      if(files.length === 0) return;
+
+      const works = loadWorks();
+      const added = [];
+
+      for(const f of files){
+        const name = f.name || "";
+        const src = "images/" + name;
+        added.push({ src, title: fileNameToTitle(name), desc: "", tags: [] });
+      }
+
+      const map = new Map(works.map(x => [x.src, x]));
+      for(const a of added){
+        map.set(a.src, map.get(a.src) || a);
+      }
+      const merged = Array.from(map.values());
+      saveWorks(merged);
+      renderWorks();
+      toast("📸 Imported: " + files.length);
+      pickImages.value = "";
+    });
+
+    exportWorksBtn.addEventListener("click", () => {
+      const works = loadWorks();
+      const blob = new Blob([JSON.stringify({ works }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "works.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast("💾 Exported works.json");
+    });
+
+    importWorksBtn.addEventListener("click", () => importWorksFile.click());
+    importWorksFile.addEventListener("change", async () => {
+      const file = importWorksFile.files?.[0];
+      if(!file) return;
+      try{
+        const txt = await file.text();
+        const obj = JSON.parse(txt);
+        const works = Array.isArray(obj.works) ? obj.works : [];
+        saveWorks(works);
+        renderWorks();
+        toast("📥 Imported works.json");
+      }catch(e){
+        toast("⚠️ Import failed");
+      }finally{
+        importWorksFile.value = "";
+      }
+    });
+
+    clearWorksBtn.addEventListener("click", () => {
+      if(!confirm("确定清空作品库吗？（只清本机记录，不会删图片文件）")) return;
+      localStorage.removeItem(STORAGE_WORKS);
+      renderWorks();
+      toast("🫧 Cleared");
+    });
+
+    // 预览弹窗
+    const viewer = document.getElementById("viewer");
+    const viewerImg = document.getElementById("viewerImg");
+    const viewerTitle = document.getElementById("viewerTitle");
+    const viewerDesc = document.getElementById("viewerDesc");
+    const viewerTags = document.getElementById("viewerTags");
+    const closeViewer = document.getElementById("closeViewer");
+    const copyWorkInfo = document.getElementById("copyWorkInfo");
+    const openImgBtn = document.getElementById("openImgBtn");
+    let currentWorkData = null;
+
+    function openWorkFromData(w){
+      currentWorkData = w;
+      viewerTitle.textContent = w.title || "作品";
+      viewerDesc.textContent = w.desc || "";
+      viewerTags.innerHTML = "";
+      (Array.isArray(w.tags) ? w.tags : []).forEach(tag => {
+        const b = document.createElement("span");
+        b.className = "badge";
+        b.textContent = tag;
+        viewerTags.appendChild(b);
+      });
+      viewerImg.src = w.src || "";
+      if(!viewer.open) viewer.showModal();
+    }
+
+    closeViewer.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => {
+      const rect = viewer.getBoundingClientRect();
+      const inDialog = rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right;
+      if(!inDialog) viewer.close();
+    });
+
+    copyWorkInfo.addEventListener("click", () => {
+      if(!currentWorkData) return;
+      const t = currentWorkData.title || "";
+      const d = currentWorkData.desc || "";
+      const tags = (Array.isArray(currentWorkData.tags) ? currentWorkData.tags : []).join(", ");
+      const src = currentWorkData.src || "";
+      copyText(`${t}\n${d}\nTags: ${tags}\nImage: ${src}`);
+    });
+
+    openImgBtn.addEventListener("click", () => {
+      if(viewerImg.src) window.open(viewerImg.src, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      const works = Array.from(document.querySelectorAll(".work"));
+      if(works.length === 0){ toast("✨ no works"); return; }
+      const pick = works[Math.floor(Math.random() * works.length)];
+      pick.animate([
+        { transform: "translateY(0) rotate(0)", filter: "saturate(1)" },
+        { transform: "translateY(-10px) rotate(-.25deg)", filter: "saturate(1.15)" },
+        { transform: "translateY(0) rotate(0)", filter: "saturate(1)" }
+      ], { duration: 650, easing: "cubic-bezier(.2,.9,.2,1)" });
+      pick.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast("✨ bling!");
+    });
+
+    // reveal
+    const revealEls = Array.from(document.querySelectorAll(".reveal"));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          en.target.classList.add("show");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // sparkle
+    const sparkles = document.getElementById("sparkles");
+    function makeSparkles(){
+      const count = 18;
+      sparkles.innerHTML = "";
+      for(let i=0;i<count;i++){
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        const left = Math.random() * 100;
+        const delay = Math.random() * 6;
+        const dur = 8 + Math.random() * 9;
+        const size = 7 + Math.random() * 10;
+        s.style.left = left + "vw";
+        s.style.bottom = (-10 - Math.random()*30) + "vh";
+        s.style.animationDelay = delay + "s";
+        s.style.animationDuration = dur + "s";
+        s.style.width = size + "px";
+        s.style.height = size + "px";
+        s.style.opacity = (0.35 + Math.random()*0.5).toFixed(2);
+        sparkles.appendChild(s);
+      }
+    }
+    makeSparkles();
+    window.addEventListener("resize", () => makeSparkles());
+
+    // 空间记录：本地添加/导入/导出
+    const timeline = document.getElementById("timeline");
+    const addEntryBtn = document.getElementById("addEntryBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const importBtn = document.getElementById("importBtn");
+    const importFile = document.getElementById("importFile");
+    const STORAGE_KEY = "sweetcool_space_entries_v1";
+
+    function loadEntries(){
+      try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch{ return []; }
+    }
+    function saveEntries(entries){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+    function renderEntries(entries){
+      timeline.querySelectorAll(".entry[data-local='1']").forEach(n => n.remove());
+      entries.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "entry";
+        div.dataset.local = "1";
+        div.innerHTML = `
+          <div class="row">
+            <span class="date">🗓️ <span>${escapeHtml(e.date || "")}</span></span>
+            <span class="muted">${escapeHtml(e.mood || "")}</span>
+          </div>
+          <h3>${escapeHtml(e.title || "")}</h3>
+          <p>${escapeHtml(e.text || "")}</p>
+        `;
+        timeline.prepend(div);
+      });
+    }
+
+    const initialEntries = loadEntries();
+    renderEntries(initialEntries);
+
+    addEntryBtn.addEventListener("click", () => {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth()+1).padStart(2,"0");
+      const dd = String(now.getDate()).padStart(2,"0");
+      const date = `${yyyy}-${mm}-${dd}`;
+
+      const title = prompt("标题（例如：空间小更新）", "空间小更新");
+      if(title === null) return;
+      const mood = prompt("心情/标签（可留空）", "心情：✨");
+      if(mood === null) return;
+      const text = prompt("记录内容（可留空）", "今天做了什么？有什么灵感？");
+      if(text === null) return;
+
+      const entries = loadEntries();
+      entries.unshift({ date, title, mood, text });
+      saveEntries(entries);
+      renderEntries(entries);
+      toast("🫧 Saved locally");
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const entries = loadEntries();
+      const blob = new Blob([JSON.stringify({ entries }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "space-entries.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast("💾 Exported");
+    });
+
+    importBtn.addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", async () => {
+      const file = importFile.files?.[0];
+      if(!file) return;
+      try{
+        const txt = await file.text();
+        const obj = JSON.parse(txt);
+        const entries = Array.isArray(obj.entries) ? obj.entries : [];
+        saveEntries(entries);
+        renderEntries(entries);
+        toast("📥 Imported");
+      }catch(e){
+        toast("⚠️ Import failed");
+      }finally{
+        importFile.value = "";
+      }
+    });
+
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function escapeAttr(s){
+      return String(s).replace(/"/g, "&quot;");
+    }
+
+    renderWorks();
+  </script>
+</body>
+</html>
